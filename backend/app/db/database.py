@@ -1,7 +1,5 @@
 import sqlite3
-import json
 from datetime import datetime
-from typing import List, Dict, Any, Optional
 from backend.app.core.config import settings
 
 class Database:

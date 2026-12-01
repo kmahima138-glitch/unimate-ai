@@ -1,4 +1,3 @@
-import pytest
 from backend.app.services.retrieval import retrieval_service
 
 def test_retrieval_attendance_policy():

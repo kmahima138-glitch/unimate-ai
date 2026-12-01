@@ -1,11 +1,9 @@
-from typing import Optional
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from backend.app.schemas.study import (
     QuizGenerateRequest,
     QuizResponse,
     FlashcardGenerateRequest,
-    FlashcardResponse,
-    SyllabusSummaryResponse
+    FlashcardResponse
 )
 from backend.app.services.study_service import study_service
 

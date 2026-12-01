@@ -78,9 +78,9 @@ STUDY MATERIAL:
             
             options = [
                 correct_ans,
-                f"It is discretionary and decided only by external examiners without documentation.",
-                f"It was superseded by national recommendations and is no longer evaluated.",
-                f"It applies only to postgraduate doctorate scholars in semester 8."
+                "It is discretionary and decided only by external examiners without documentation.",
+                "It was superseded by national recommendations and is no longer evaluated.",
+                "It applies only to postgraduate doctorate scholars in semester 8."
             ]
             
             questions.append({

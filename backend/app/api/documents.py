@@ -1,5 +1,4 @@
 import os
-import shutil
 from typing import List, Optional
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException, BackgroundTasks
 from backend.app.core.config import settings

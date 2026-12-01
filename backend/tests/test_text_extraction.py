@@ -1,5 +1,4 @@
 from pathlib import Path
-import pytest
 from backend.app.services.text_extraction import TextExtractionService
 
 SAMPLE_DIR = Path(__file__).resolve().parents[2] / "data" / "sample_docs"

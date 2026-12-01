@@ -57,17 +57,16 @@ def seed():
 
         # Extract notice if circular
         if item["category"] == "examination":
-            with open(src, "rb") as f:
-                with db.get_connection() as conn:
-                    cursor = conn.cursor()
-                    cursor.execute("SELECT text FROM document_chunks WHERE document_id = ?", (doc_id,))
-                    text_blob = " ".join([r["text"] for r in cursor.fetchall()])
-                    notice_service.extract_and_publish_notice(
-                        title=item["title"],
-                        content=text_blob,
-                        document_id=doc_id,
-                        category="examination"
-                    )
+            with db.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("SELECT text FROM document_chunks WHERE document_id = ?", (doc_id,))
+                text_blob = " ".join([r["text"] for r in cursor.fetchall()])
+                notice_service.extract_and_publish_notice(
+                    title=item["title"],
+                    content=text_blob,
+                    document_id=doc_id,
+                    category="examination"
+                )
             print("  -> Extracted & published official examination circular notice.")
 
     print("\nKnowledge base successfully seeded!")

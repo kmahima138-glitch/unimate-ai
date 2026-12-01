@@ -1,6 +1,5 @@
 import re
-import os
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 from backend.app.core.config import settings
 from backend.app.prompts.system_grounding import SYSTEM_GROUNDING_PROMPT, build_grounded_prompt
 
