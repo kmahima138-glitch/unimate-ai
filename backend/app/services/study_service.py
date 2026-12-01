@@ -1,6 +1,6 @@
 import re
 import json
-from typing import List, Dict, Any, Optional
+from typing import Dict, Any, Optional
 from backend.app.db.database import db
 from backend.app.services.vector_store import vector_store
 from backend.app.services.embeddings import embedding_service
