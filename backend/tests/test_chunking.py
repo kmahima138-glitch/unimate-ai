@@ -1,4 +1,3 @@
-import pytest
 from backend.app.services.chunking import ChunkingService
 from backend.app.services.text_extraction import ExtractedPage
 

@@ -1,13 +1,12 @@
 import json
-from typing import List, Dict, Any, Optional
-from fastapi import APIRouter, HTTPException, Query
+from typing import List, Optional
+from fastapi import APIRouter, HTTPException
 from backend.app.schemas.chat import (
     ChatMessageRequest,
     MessageResponse,
     ConversationCreate,
     ConversationResponse,
-    ConversationDetailResponse,
-    Citation
+    ConversationDetailResponse
 )
 from backend.app.services.rag_pipeline import rag_pipeline
 from backend.app.db.database import db

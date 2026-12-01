@@ -1,6 +1,5 @@
 import re
-import os
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 from backend.app.core.config import settings
 from backend.app.prompts.system_grounding import SYSTEM_GROUNDING_PROMPT, build_grounded_prompt
 
@@ -36,25 +35,25 @@ class LLMService:
         if lang == "hi":
             return (
                 f"नमस्ते {first_name}! 👋 मैं **UniMate AI** हूँ—विश्वविद्यालय का आधिकारिक AI सहायक।\n\n"
-                f"मैं आपकी इन सभी शैक्षणिक और प्रशासनिक कार्यों में सहायता कर सकता हूँ:\n\n"
-                f"1. 📖 **विश्वविद्यालय नियम व नीतियां (Academic Policies)**: न्यूनतम उपस्थिति (75%), परीक्षा पात्रता, 10-पॉइंट ग्रेडिंग प्रणाली, पुनर्मूल्यांकन और पाठ्यक्रम से जुड़े सवालों के आधिकारिक उत्तर।\n"
-                f"2. 📢 **सूचनाएं व सर्कुलर (Notices & Circulars)**: नवीनतम परीक्षा व प्रशासनिक सूचनाएं पढ़ना और उनकी मुख्य समय सीमा (Deadlines) निकालना।\n"
-                f"3. 📅 **महत्वपूर्ण तिथियां व कैलेंडर (Deadlines Tracker)**: परीक्षा फॉर्म, शुल्क भुगतान और शैक्षणिक कैलेंडर की समय सीमा याद रखना।\n"
-                f"4. 🧠 **AI स्टडी असिस्टेंट (Study & Practice)**: आपके पाठ्यक्रम से अभ्यास हेतु MCQs, क्विज़ और पुनरावृत्ति फ़्लैशकार्ड्स बनाना।\n"
-                f"5. 📑 **सत्यापित स्रोत (Verified Citations)**: हर नियम के साथ आधिकारिक दस्तावेज़ और सटीक पृष्ठ संख्या का संदर्भ दिखाना।\n\n"
-                f"आप मुझसे अंग्रेज़ी या हिंदी में कोई भी प्रश्न पूछ सकते हैं! आज मैं आपकी क्या सहायता करूँ?"
+                "मैं आपकी इन सभी शैक्षणिक और प्रशासनिक कार्यों में सहायता कर सकता हूँ:\n\n"
+                "1. 📖 **विश्वविद्यालय नियम व नीतियां (Academic Policies)**: न्यूनतम उपस्थिति (75%), परीक्षा पात्रता, 10-पॉइंट ग्रेडिंग प्रणाली, पुनर्मूल्यांकन और पाठ्यक्रम से जुड़े सवालों के आधिकारिक उत्तर।\n"
+                "2. 📢 **सूचनाएं व सर्कुलर (Notices & Circulars)**: नवीनतम परीक्षा व प्रशासनिक सूचनाएं पढ़ना और उनकी मुख्य समय सीमा (Deadlines) निकालना।\n"
+                "3. 📅 **महत्वपूर्ण तिथियां व कैलेंडर (Deadlines Tracker)**: परीक्षा फॉर्म, शुल्क भुगतान और शैक्षणिक कैलेंडर की समय सीमा याद रखना।\n"
+                "4. 🧠 **AI स्टडी असिस्टेंट (Study & Practice)**: आपके पाठ्यक्रम से अभ्यास हेतु MCQs, क्विज़ और पुनरावृत्ति फ़्लैशकार्ड्स बनाना।\n"
+                "5. 📑 **सत्यापित स्रोत (Verified Citations)**: हर नियम के साथ आधिकारिक दस्तावेज़ और सटीक पृष्ठ संख्या का संदर्भ दिखाना।\n\n"
+                "आप मुझसे अंग्रेज़ी या हिंदी में कोई भी प्रश्न पूछ सकते हैं! आज मैं आपकी क्या सहायता करूँ?"
             )
 
         return (
             f"Hello {first_name}! 👋 I am **UniMate AI**, your intelligent university knowledge assistant.\n\n"
-            f"Here is everything I can do for you:\n\n"
-            f"1. 📖 **Answer Academic & Policy Questions**: Clarify attendance rules (minimum 75% requirement & medical condonation), examination eligibility, 10-point grading scales, and revaluation rules—strictly grounded in verified university regulations.\n"
-            f"2. 📢 **Track Notices & Circulars**: Summarize official university notifications and automatically extract critical deadlines (such as exam form dates).\n"
-            f"3. 📅 **Academic Deadlines & Events**: Keep track of upcoming deadlines, registration dates, and semester schedules.\n"
-            f"4. 🧠 **AI Study Assistant**: Generate practice multiple-choice questions (MCQs) with explanations, interactive quizzes, and study flashcards from your syllabus.\n"
-            f"5. 📑 **Transparent Verified Citations**: Every factual answer is backed by exact document titles and page numbers so you can cross-check official policies.\n"
-            f"6. 🌐 **Bilingual Support**: Ask questions comfortably in English or Hindi (हिंदी)!\n\n"
-            f"Feel free to ask a question or explore the **Dashboard**, **Notices**, and **Study Assistant** tabs above!"
+            "Here is everything I can do for you:\n\n"
+            "1. 📖 **Answer Academic & Policy Questions**: Clarify attendance rules (minimum 75% requirement & medical condonation), examination eligibility, 10-point grading scales, and revaluation rules—strictly grounded in verified university regulations.\n"
+            "2. 📢 **Track Notices & Circulars**: Summarize official university notifications and automatically extract critical deadlines (such as exam form dates).\n"
+            "3. 📅 **Academic Deadlines & Events**: Keep track of upcoming deadlines, registration dates, and semester schedules.\n"
+            "4. 🧠 **AI Study Assistant**: Generate practice multiple-choice questions (MCQs) with explanations, interactive quizzes, and study flashcards from your syllabus.\n"
+            "5. 📑 **Transparent Verified Citations**: Every factual answer is backed by exact document titles and page numbers so you can cross-check official policies.\n"
+            "6. 🌐 **Bilingual Support**: Ask questions comfortably in English or Hindi (हिंदी)!\n\n"
+            "Feel free to ask a question or explore the **Dashboard**, **Notices**, and **Study Assistant** tabs above!"
         )
 
     def generate_grounded_answer(
@@ -121,20 +120,20 @@ class LLMService:
             c2 = retrieved_chunks[1]
             if lang == "hi":
                 return (
-                    f"⚠️ **दस्तावेज़ों में अंतर पाया गया है:**\n\n"
+                    "⚠️ **दस्तावेज़ों में अंतर पाया गया है:**\n\n"
                     f"1. **{c1['document_title']}** (पृष्ठ {c1['page_number']}) के अनुसार:\n"
                     f"> {c1['text'][:250]}...\n\n"
                     f"2. जबकि **{c2['document_title']}** (पृष्ठ {c2['page_number']}) में लिखा है:\n"
                     f"> {c2['text'][:250]}...\n\n"
-                    f"कृपया अपने संकाय या विभागाध्यक्ष से नवीनतम लागू नियम की पुष्टि करें।"
+                    "कृपया अपने संकाय या विभागाध्यक्ष से नवीनतम लागू नियम की पुष्टि करें।"
                 )
             return (
-                f"⚠️ **Discrepancy detected across university documents:**\n\n"
+                "⚠️ **Discrepancy detected across university documents:**\n\n"
                 f"1. According to **{c1['document_title']}** (Page {c1['page_number']}):\n"
                 f"> \"{c1['text'][:250]}...\"\n\n"
                 f"2. However, **{c2['document_title']}** (Page {c2['page_number']}) states:\n"
                 f"> \"{c2['text'][:250]}...\"\n\n"
-                f"Please verify with your academic dean or registrar office regarding which policy applies to your cohort."
+                "Please verify with your academic dean or registrar office regarding which policy applies to your cohort."
             )
 
         top_chunk = retrieved_chunks[0]
@@ -165,14 +164,14 @@ class LLMService:
             if "75%" in hi_facts:
                 return (
                     f"विश्वविद्यालय के आधिकारिक दस्तावेज़ **{doc_title}** (पृष्ठ {page_num}) के अनुसार:\n\n"
-                    f"सभी व्याख्यानों, ट्यूटोरियल और व्यावहारिक कक्षाओं में कम से कम **75% उपस्थिति (Attendance)** अनिवार्य है। "
-                    f"विशेष चिकित्सा आधार पर संकायाध्यक्ष (Academic Dean) द्वारा 10% तक की छूट दी जा सकती है (न्यूनतम 65%)।\n\n"
+                    "सभी व्याख्यानों, ट्यूटोरियल और व्यावहारिक कक्षाओं में कम से कम **75% उपस्थिति (Attendance)** अनिवार्य है। "
+                    "विशेष चिकित्सा आधार पर संकायाध्यक्ष (Academic Dean) द्वारा 10% तक की छूट दी जा सकती है (न्यूनतम 65%)।\n\n"
                     f"*(स्रोत: {doc_title}, पृष्ठ संख्या {page_num})*"
                 )
             elif "25th" in hi_facts or "november" in hi_facts.lower() or "exam" in hi_facts.lower():
                 return (
                     f"विश्वविद्यालय नोटिस **{doc_title}** (पृष्ठ {page_num}) के अनुसार:\n\n"
-                    f"परीक्षा फॉर्म जमा करने की अंतिम तिथि **25 नवंबर 2026** है (बिना विलंब शुल्क)।\n\n"
+                    "परीक्षा फॉर्म जमा करने की अंतिम तिथि **25 नवंबर 2026** है (बिना विलंब शुल्क)।\n\n"
                     f"*(स्रोत: {doc_title}, पृष्ठ संख्या {page_num})*"
                 )
 

@@ -10,7 +10,79 @@ permissions:
   contents: read
 
 jobs:
+  owner-check:
+    name: Owner Permission Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify repository owner permission
+        env:
+          ALLOWED_OWNER: kmahima138-glitch
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          ACTOR: ${{ github.actor }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            SUBMITTER="$PR_AUTHOR"
+          else
+            SUBMITTER="$ACTOR"
+          fi
+          echo "Submitter: $SUBMITTER | Allowed owner: $ALLOWED_OWNER"
+          if [ "$SUBMITTER" != "$ALLOWED_OWNER" ]; then
+            echo "::error::Permission denied. Only repository owner '$ALLOWED_OWNER' is allowed to submit changes."
+            exit 1
+          fi
+          echo "Owner permission verified for $SUBMITTER."
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Configure isolated build paths
+        run: |
+          echo "DATA_DIR=$RUNNER_TEMP/unimate-build-data" >> "$GITHUB_ENV"
+          echo "DB_URL=sqlite:///$RUNNER_TEMP/unimate-build-data/unimate.db" >> "$GITHUB_ENV"
+          echo "UPLOAD_DIR=$RUNNER_TEMP/unimate-build-data/uploads" >> "$GITHUB_ENV"
+          echo "CHROMA_PERSIST_DIR=$RUNNER_TEMP/unimate-build-data/chromadb" >> "$GITHUB_ENV"
+
+      - name: Compile Python source files
+        run: python -m compileall -f -q backend run.py
+
+      - name: Verify application build
+        run: python -c "from backend.app.main import app; assert app.title == 'UniMate AI'; print('Build verified:', app.title)"
+
+  lint:
+    name: Lint Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install linter
+        run: python -m pip install ruff
+
+      - name: Run Ruff lint check
+        run: ruff check .
+
   test:
+    name: Unit Tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -39,5 +111,5 @@ jobs:
       - name: Seed test database
         run: python -m backend.scripts.seed_knowledge_base
 
-      - name: Run tests
+      - name: Run unit tests
         run: python -m pytest backend/tests/ -v

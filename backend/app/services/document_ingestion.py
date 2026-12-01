@@ -1,11 +1,8 @@
 import os
 import uuid
-import shutil
 from datetime import datetime
-from typing import Dict, Any, Optional
-from fastapi import UploadFile
+from typing import Dict, Any
 
-from backend.app.core.config import settings
 from backend.app.db.database import db
 from backend.app.services.text_extraction import TextExtractionService
 from backend.app.services.chunking import ChunkingService

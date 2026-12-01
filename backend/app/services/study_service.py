@@ -1,6 +1,6 @@
 import re
 import json
-from typing import List, Dict, Any, Optional
+from typing import Dict, Any, Optional
 from backend.app.db.database import db
 from backend.app.services.vector_store import vector_store
 from backend.app.services.embeddings import embedding_service
@@ -78,9 +78,9 @@ STUDY MATERIAL:
             
             options = [
                 correct_ans,
-                f"It is discretionary and decided only by external examiners without documentation.",
-                f"It was superseded by national recommendations and is no longer evaluated.",
-                f"It applies only to postgraduate doctorate scholars in semester 8."
+                "It is discretionary and decided only by external examiners without documentation.",
+                "It was superseded by national recommendations and is no longer evaluated.",
+                "It applies only to postgraduate doctorate scholars in semester 8."
             ]
             
             questions.append({

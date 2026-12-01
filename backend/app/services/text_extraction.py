@@ -28,7 +28,7 @@ class TextExtractionService:
             
             if not page_text:
                 empty_pages += 1
-                page_text = f"[Empty or image-only page]"
+                page_text = "[Empty or image-only page]"
             
             pages.append(ExtractedPage(page_number=page_idx + 1, text=page_text))
 

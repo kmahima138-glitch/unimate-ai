@@ -1,8 +1,7 @@
 from typing import List, Optional
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Query
 from backend.app.schemas.notice import NoticeCreate, NoticeResponse, AcademicEventResponse
 from backend.app.services.notice_service import notice_service
-from backend.app.db.database import db
 
 router = APIRouter(prefix="/api/notices", tags=["Notices"])
 

@@ -1,4 +1,3 @@
-import pytest
 from backend.app.services.rag_pipeline import rag_pipeline
 
 def test_rag_attendance_query_with_citations():

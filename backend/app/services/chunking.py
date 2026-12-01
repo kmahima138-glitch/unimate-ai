@@ -1,4 +1,3 @@
-import re
 from typing import List, Dict, Any
 from backend.app.services.text_extraction import ExtractedPage
 from backend.app.core.config import settings
