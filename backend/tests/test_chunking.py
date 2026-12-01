@@ -26,3 +26,9 @@ def test_chunking_overlap():
     text = "First section detailing policy A. Second section detailing policy B. Third section detailing policy C."
     parts = chunker.split_text_recursive(text, 50, 20)
     assert len(parts) >= 2
+
+
+def test_chunking_ignores_empty_pages():
+    chunker = ChunkingService(chunk_size=100, chunk_overlap=20)
+    pages = [ExtractedPage(page_number=1, text="   \n  ")]
+    assert chunker.chunk_document("doc_empty", pages) == []
