@@ -25,3 +25,8 @@ def test_chunking_overlap():
     text = "First section detailing policy A. Second section detailing policy B. Third section detailing policy C."
     parts = chunker.split_text_recursive(text, 50, 20)
     assert len(parts) >= 2
+
+
+def test_chunking_empty_text():
+    chunker = ChunkingService(chunk_size=100, chunk_overlap=20)
+    assert chunker.split_text_recursive("   \n\t ", 100, 20) == []
